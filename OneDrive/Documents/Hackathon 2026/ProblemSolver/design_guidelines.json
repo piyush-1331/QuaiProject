@@ -1,0 +1,202 @@
+{
+  "design_system": {
+    "name": "Clinical Zen",
+    "description": "A professional, high-clarity interface designed to reduce cognitive load for support agents while maintaining high alertness for priority issues. Combines Swiss precision with organic calmness.",
+    "typography": {
+      "font_family": {
+        "headings": "Manrope, sans-serif",
+        "body": "IBM Plex Sans, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "weights": {
+        "light": 300,
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600,
+        "bold": 700
+      },
+      "scale": {
+        "h1": "text-4xl md:text-5xl font-semibold tracking-tight",
+        "h2": "text-3xl font-medium tracking-tight",
+        "h3": "text-2xl font-medium",
+        "body_lg": "text-lg leading-relaxed",
+        "body_base": "text-base leading-relaxed",
+        "body_sm": "text-sm leading-normal",
+        "caption": "text-xs tracking-wide uppercase text-muted-foreground"
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "name": "Slate Indigo",
+          "hex": "#334155",
+          "tailwind": "slate-700"
+        },
+        "background": {
+          "light": "#F8FAFC",
+          "dark": "#0F172A",
+          "paper": "#FFFFFF"
+        },
+        "status": {
+          "urgent": {
+            "color": "#E11D48",
+            "bg": "#FFF1F2",
+            "label": "Rose"
+          },
+          "medium": {
+            "color": "#D97706",
+            "bg": "#FFFBEB",
+            "label": "Amber"
+          },
+          "low": {
+            "color": "#059669",
+            "bg": "#ECFDF5",
+            "label": "Emerald"
+          },
+          "resolved": {
+            "color": "#64748B",
+            "bg": "#F1F5F9",
+            "label": "Slate"
+          }
+        }
+      },
+      "usage_rules": [
+        "Never use pure black (#000000). Use Slate-950 (#020617) instead.",
+        "Backgrounds should be off-white (Slate-50) to reduce eye strain.",
+        "Use color ONLY for status and actions. The UI frame should be monochrome.",
+        "High priority items must use the 'Urgent' color palette for immediate visual capture."
+      ]
+    },
+    "visual_enhancers": {
+      "tracing_beam": {
+        "description": "A vertical colored line that animates to the active complaint in the list view.",
+        "implementation": "Framer Motion layoutId='active-beam'"
+      },
+      "glassmorphism": {
+        "usage": "Sticky headers and floating action bars.",
+        "classes": "bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/50"
+      },
+      "status_pills": {
+        "style": "rounded-full px-2.5 py-0.5 text-xs font-medium border border-transparent",
+        "variant": "subtle"
+      }
+    },
+    "grids": {
+      "dashboard": {
+        "type": "Bento Grid (Control Room)",
+        "classes": "grid grid-cols-1 md:grid-cols-4 gap-4 p-6",
+        "rules": "Dense packing. No jagged bottoms. Use col-span-2 for main charts."
+      },
+      "complaint_list": {
+        "type": "Master-Detail",
+        "classes": "grid grid-cols-12 h-[calc(100vh-4rem)]",
+        "left_panel": "col-span-4 border-r border-slate-200 overflow-y-auto bg-white",
+        "right_panel": "col-span-8 overflow-y-auto bg-slate-50 p-8"
+      }
+    },
+    "motion": {
+      "transitions": "transition-all duration-200 ease-out",
+      "micro_interactions": {
+        "hover": "transform hover:-translate-y-0.5 hover:shadow-md",
+        "click": "active:scale-95"
+      },
+      "page_transition": {
+        "initial": { "opacity": 0, "y": 10 },
+        "animate": { "opacity": 1, "y": 0 },
+        "exit": { "opacity": 0, "y": -10 }
+      }
+    },
+    "accessibility": {
+      "contrast": "Ensure text meets APCA standards. Use Slate-600 for secondary text, not lighter.",
+      "focus_states": "focus:ring-2 focus:ring-slate-400 focus:ring-offset-2",
+      "reduced_motion": "Respect prefers-reduced-motion media query."
+    }
+  },
+  "components": {
+    "library": "shadcn/ui",
+    "overrides": [
+      {
+        "component": "Card",
+        "style": "rounded-lg border-slate-200 shadow-sm hover:shadow-md transition-shadow bg-white"
+      },
+      {
+        "component": "Button",
+        "style": "rounded-md font-medium tracking-wide shadow-sm active:scale-95 transition-transform"
+      },
+      {
+        "component": "Badge",
+        "style": "rounded-full px-3 py-0.5 text-xs font-semibold"
+      }
+    ],
+    "custom_components": [
+      {
+        "name": "ComplaintCard",
+        "path": "/app/frontend/src/components/complaints/ComplaintCard.js",
+        "description": "Compact card for the list view showing ID, priority, and snippet."
+      },
+      {
+        "name": "PriorityBadge",
+        "path": "/app/frontend/src/components/ui/PriorityBadge.js",
+        "description": "Color-coded badge for urgency levels."
+      },
+      {
+        "name": "StatsWidget",
+        "path": "/app/frontend/src/components/dashboard/StatsWidget.js",
+        "description": "Dashboard metric card with trend indicator."
+      }
+    ]
+  },
+  "media": {
+    "image_urls": [
+      {
+        "category": "auth_background",
+        "url": "https://images.unsplash.com/photo-1643453157662-73ea35e3a1a8?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Abstract oil in water, subtle and professional. Use for Login/Register page background with overlay.",
+        "placement": "Login Page Split Layout (Right Side)"
+      },
+      {
+        "category": "empty_state",
+        "url": "https://images.unsplash.com/photo-1765371513044-33423dd85c25?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Calm wooden shelves. Use when there are no complaints or tasks cleared.",
+        "placement": "Dashboard / Complaint List Empty State"
+      },
+      {
+        "category": "user_avatar_1",
+        "url": "https://images.unsplash.com/photo-1602566356438-dd36d35e989c?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Professional woman. Use for mock user profile or team member.",
+        "placement": "Top Navigation User Menu"
+      },
+      {
+        "category": "user_avatar_2",
+        "url": "https://images.unsplash.com/photo-1597069170894-eb727a7a7b3c?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Professional man. Use for mock team member.",
+        "placement": "Team Section"
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-width={1.5} size={20}"
+    }
+  },
+  "instructions_to_main_agent": {
+    "general": [
+      "Implement the 'Clinical Zen' theme strictly.",
+      "Use 'Manrope' for all headings and 'IBM Plex Sans' for body text. Import them via Google Fonts in index.css.",
+      "Ensure the Dashboard uses the 'Bento Grid' layout defined in grids.",
+      "The Complaint List must use the Master-Detail layout.",
+      "Use 'recharts' for any data visualization on the dashboard.",
+      "Use 'framer-motion' for the 'Tracing Beam' effect in the complaint list.",
+      "All interactive elements must have 'data-testid' attributes."
+    ],
+    "universal_guidelines": [
+      "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+      "Don't make generic centered layouts. Use asymmetry where appropriate.",
+      "Create depth through layered design elements with z-index hierarchy.",
+      "Use glass-morphism effects with backdrop filters (12-24px blur).",
+      "NEVER use AI assistant Emoji characters like 🤖🧠 etc.",
+      "Every interaction needs micro-animations.",
+      "Use 2-3x more spacing than feels comfortable.",
+      "Use 'sonner' for toasts."
+    ]
+  }
+}

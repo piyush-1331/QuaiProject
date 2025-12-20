@@ -1,0 +1,108 @@
+/* Clinical Zen Theme - Custom Styles */
+
+/* Auth page background */
+.auth-bg {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+/* Status pill styles */
+.status-urgent {
+    @apply bg-rose-50 text-rose-600 border-rose-200;
+}
+
+.status-medium {
+    @apply bg-amber-50 text-amber-600 border-amber-200;
+}
+
+.status-low {
+    @apply bg-emerald-50 text-emerald-600 border-emerald-200;
+}
+
+.status-resolved {
+    @apply bg-slate-100 text-slate-600 border-slate-200;
+}
+
+/* Category badges */
+.category-billing { @apply bg-purple-50 text-purple-700; }
+.category-technical { @apply bg-blue-50 text-blue-700; }
+.category-product_quality { @apply bg-orange-50 text-orange-700; }
+.category-delivery { @apply bg-cyan-50 text-cyan-700; }
+.category-service { @apply bg-pink-50 text-pink-700; }
+.category-other { @apply bg-slate-50 text-slate-700; }
+
+/* Card hover effects */
+.complaint-card {
+    @apply transition-all duration-200 ease-out;
+}
+
+.complaint-card:hover {
+    @apply -translate-y-0.5 shadow-md;
+}
+
+/* Active complaint indicator */
+.complaint-active {
+    @apply border-l-4 border-l-slate-700;
+}
+
+/* Stat card glow effect */
+.stat-card-urgent {
+    box-shadow: 0 0 0 1px rgba(225, 29, 72, 0.1), 0 4px 12px rgba(225, 29, 72, 0.08);
+}
+
+.stat-card-medium {
+    box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.1), 0 4px 12px rgba(217, 119, 6, 0.08);
+}
+
+.stat-card-low {
+    box-shadow: 0 0 0 1px rgba(5, 150, 105, 0.1), 0 4px 12px rgba(5, 150, 105, 0.08);
+}
+
+/* Master-detail layout */
+.master-panel {
+    @apply border-r border-slate-200 overflow-y-auto bg-white;
+}
+
+.detail-panel {
+    @apply overflow-y-auto bg-slate-50 p-8;
+}
+
+/* Urgency meter */
+.urgency-bar {
+    @apply h-2 rounded-full bg-slate-100 overflow-hidden;
+}
+
+.urgency-fill {
+    @apply h-full rounded-full transition-all duration-500;
+}
+
+.urgency-high { @apply bg-rose-500; }
+.urgency-medium { @apply bg-amber-500; }
+.urgency-low { @apply bg-emerald-500; }
+
+/* Loading skeleton */
+.skeleton {
+    @apply animate-pulse bg-slate-200 rounded;
+}
+
+/* File upload zone */
+.upload-zone {
+    @apply border-2 border-dashed border-slate-300 rounded-lg p-8 text-center transition-all duration-200;
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+    @apply border-slate-500 bg-slate-50;
+}
+
+/* Action button styles */
+.action-btn {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-md transition-all duration-200;
+}
+
+.action-btn:hover {
+    @apply -translate-y-0.5;
+}
+
+.action-btn:active {
+    @apply scale-95;
+}
